@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE UNKNOWN — Investigação</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="scanlines"></div>
+
+    <header class="top-bar">
+        <a href="index.html" class="logo">THE UNKNOWN<span>.</span></a>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            INVESTIGAÇÃO EM ANDAMENTO
+        </div>
+    </header>
+
+    <main class="puzzle-container">
+
+        <div class="puzzle-heading">
+            <p class="small-label">ARQUIVO CONFIDENCIAL // 001</p>
+            <h1>REGISTROS DA INVESTIGAÇÃO</h1>
+            <p>Resolva os enigmas para descobrir o que está por trás dos registros.</p>
+        </div>
+
+        <div class="progress-area">
+            <div class="progress-label">
+                <span>PROGRESSO DA INVESTIGAÇÃO</span>
+                <span id="progressText">0 DE 3</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- ENIGMA 1 -->
+
+        <section id="stageOne" class="puzzle-panel">
+
+            <div class="puzzle-panel-header">
+                <span>ARQUIVO_001 — O SINAL</span>
+                <span class="red-text">ACESSO LIBERADO</span>
+            </div>
+
+            <div class="puzzle-content">
+
+                <p class="small-label">TRANSMISSÃO INTERCEPTADA // 2017</p>
+
+                <div class="transmission-message">
+                    <p>Você está procurando respostas no lugar errado.</p>
+                    <p>Observe aquilo que sempre esteve diante dos seus olhos.</p>
+                </div>
+
+                <p class="instruction">
+                    A mensagem abaixo foi codificada.
+                    Descubra o método utilizado e encontre a frase original.
+                </p>
+
+                <div class="cipher-text">
+                    R PHWHRUR PXGRX WXGR
+                </div>
+
+                <div class="answer-panel">
+                    <label for="answerOne">QUAL É A MENSAGEM ORIGINAL?</label>
+
+                    <input
+                        type="text"
+                        id="answerOne"
+                        placeholder="Digite sua resposta..."
+                        autocomplete="off"
+                    >
+
+                    <button type="button" id="checkOne" class="main-button">
+                        VERIFICAR RESPOSTA →
+                    </button>
+
+                    <button type="button" id="hintOne" class="hint-button">
+                        PRECISO DE UMA DICA
+                    </button>
+
+                    <p id="feedbackOne" class="feedback" aria-live="polite"></p>
+                    <p id="hintTextOne" class="hint-text" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENIGMA 2 -->
+
+        <section id="stageTwo" class="puzzle-panel hidden-stage">
+
+            <div class="puzzle-panel-header">
+                <span>ARQUIVO_002 — O IMPACTO</span>
+                <span class="red-text">NOVO REGISTRO ENCONTRADO</span>
+            </div>
+
+            <div class="puzzle-content">
+
+                <p class="small-label">EVIDÊNCIA RECUPERADA</p>
+
+                <h2>O IMPACTO</h2>
+
+                <p class="instruction">
+                    Um evento inesperado mudou completamente um mapa.
+                    As informações abaixo foram encontradas em um registro antigo.
+                </p>
+
+                <div class="evidence-clue">
+                    <span>01</span>
+                    <p>O acontecimento ocorreu durante a Temporada 4.</p>
+                </div>
+
+                <div class="evidence-clue">
+                    <span>02</span>
+                    <p>Um meteoro atingiu uma região do mapa.</p>
+                </div>
+
+                <div class="evidence-clue">
+                    <span>03</span>
+                    <p>Antes do impacto, o local era conhecido por seus três grandes depósitos.</p>
+                </div>
+
+                <p class="question-text">
+                    Qual era o nome desse local no Fortnite?
+                </p>
+
+                <div class="answer-panel">
+                    <label for="answerTwo">IDENTIFIQUE O LOCAL</label>
+
+                    <input
+                        type="text"
+                        id="answerTwo"
+                        placeholder="Digite o nome do local..."
+                        autocomplete="off"
+                    >
+
+                    <button type="button" id="checkTwo" class="main-button">
+                        CONFIRMAR DESCOBERTA →
+                    </button>
+
+                    <button type="button" id="hintTwo" class="hint-button">
+                        PRECISO DE UMA DICA
+                    </button>
+
+                    <p id="feedbackTwo" class="feedback" aria-live="polite"></p>
+                    <p id="hintTextTwo" class="hint-text" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENIGMA 3 -->
+
+        <section id="stageThree" class="puzzle-panel hidden-stage">
+
+            <div class="puzzle-panel-header">
+                <span>ARQUIVO_003 — O CÓDIGO</span>
+                <span class="red-text">ÚLTIMO REGISTRO</span>
+            </div>
+
+            <div class="puzzle-content">
+
+                <p class="small-label">MENSAGEM FINAL RECUPERADA</p>
+
+                <h2>O CÓDIGO</h2>
+
+                <div class="transmission-message">
+                    <p>"O que você procura está mais perto do que imagina."</p>
+                    <p>"Cada número representa uma letra."</p>
+                </div>
+
+                <p class="instruction">
+                    O código utiliza a posição de cada letra no alfabeto.
+                    A = 1, B = 2, C = 3 e assim por diante.
+                </p>
+
+                <div class="cipher-text numeric-code">
+                    20 - 18 - 1 - 14 - 19 - 13 - 9 - 19 - 19 - 15 - 18
+                </div>
+
+                <p class="question-text">
+                    Qual palavra está escondida nessa sequência?
+                </p>
+
+                <div class="answer-panel">
+                    <label for="answerThree">DIGITE A PALAVRA DESCOBERTA</label>
+
+                    <input
+                        type="text"
+                        id="answerThree"
+                        placeholder="Digite sua resposta..."
+                        autocomplete="off"
+                    >
+
+                    <button type="button" id="checkThree" class="main-button">
+                        DECIFRAR CÓDIGO →
+                    </button>
+
+                    <button type="button" id="hintThree" class="hint-button">
+                        PRECISO DE UMA DICA
+                    </button>
+
+                    <p id="feedbackThree" class="feedback" aria-live="polite"></p>
+                    <p id="hintTextThree" class="hint-text" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL -->
+
+        <section id="finalStage" class="success-panel hidden-stage">
+
+            <p class="small-label">TODOS OS REGISTROS FORAM CONFIRMADOS</p>
+
+            <h2>INVESTIGAÇÃO CONCLUÍDA.</h2>
+
+            <p>
+                Você decifrou as mensagens, encontrou as evidências
+                e descobriu o último código.
+            </p>
+
+            <div class="success-code">
+                STATUS: 03 DE 03 ARQUIVOS CONCLUÍDOS
+            </div>
+
+            <p class="next-message">
+                Mas ainda existe uma pergunta sem resposta...
+            </p>
+
+            <h3>QUEM ESTÁ POR TRÁS DE TUDO ISSO?</h3>
+
+            <p class="final-warning">
+                FIM DO PRIMEIRO REGISTRO.
+            </p>
+
+            <a href="intro.html" class="main-button">
+                VOLTAR AO TERMINAL →
+            </a>
+
+        </section>
+
+        <a href="intro.html" class="back-link">← VOLTAR AO TERMINAL</a>
+
+    </main>
+
+    <footer class="footer">
+        <p>THE UNKNOWN © 2026</p>
+        <p>ARQUIVO CONFIDENCIAL</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

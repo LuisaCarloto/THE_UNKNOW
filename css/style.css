@@ -1,0 +1,666 @@
+
+/* =====================================
+   CONFIGURAÇÕES GERAIS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --fundo: #080808;
+    --painel: #111111;
+    --painel-claro: #191919;
+    --vermelho: #d71920;
+    --vermelho-claro: #ff3838;
+    --texto: #eeeeee;
+    --cinza: #888888;
+    --borda: #292929;
+}
+
+body {
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: "Courier New", monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.hidden-stage {
+    display: none !important;
+}
+
+.red-text {
+    color: var(--vermelho-claro) !important;
+}
+
+.small-label {
+    color: var(--vermelho-claro);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+/* =====================================
+   EFEITOS DE FUNDO
+===================================== */
+
+.scanlines {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0.12;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(255, 255, 255, 0.08) 4px
+    );
+}
+
+/* =====================================
+   BARRA SUPERIOR
+===================================== */
+
+.top-bar {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--borda);
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.logo span {
+    color: var(--vermelho);
+}
+
+.system-status {
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e22;
+    margin-right: 8px;
+    box-shadow: 0 0 10px #e22;
+}
+
+/* =====================================
+   PÁGINA INICIAL
+===================================== */
+
+.home-page {
+    display: flex;
+    flex-direction: column;
+}
+
+.home-content {
+    flex: 1;
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.main-title {
+    font-size: clamp(42px, 8vw, 90px);
+    font-weight: bold;
+    letter-spacing: 10px;
+    text-shadow: 0 0 25px rgba(215, 25, 32, 0.3);
+    margin-bottom: 20px;
+}
+
+.typing-text {
+    color: var(--vermelho-claro);
+    font-size: 14px;
+    min-height: 25px;
+    letter-spacing: 2px;
+}
+
+.home-divider {
+    width: 100px;
+    height: 2px;
+    background: var(--vermelho);
+    margin: 30px auto;
+}
+
+.home-description {
+    color: #aaa;
+    max-width: 530px;
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+.main-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    background: var(--vermelho);
+    border: 1px solid var(--vermelho);
+    color: white;
+    padding: 15px 25px;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    background: transparent;
+    color: var(--vermelho-claro);
+    box-shadow: 0 0 20px rgba(215, 25, 32, 0.25);
+}
+
+.warning-text {
+    color: #666;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+/* =====================================
+   RODAPÉ
+===================================== */
+
+.footer {
+    border-top: 1px solid var(--borda);
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #555;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.footer p {
+    margin: 0;
+}
+
+/* =====================================
+   TERMINAL
+===================================== */
+
+.terminal-container {
+    width: 86%;
+    max-width: 1050px;
+    margin: 70px auto;
+}
+
+.terminal-heading {
+    margin-bottom: 40px;
+}
+
+.terminal-heading h1,
+.puzzle-heading h1 {
+    font-size: clamp(28px, 5vw, 43px);
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.terminal-heading > p:last-child,
+.puzzle-heading > p:last-child {
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+.terminal-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--borda);
+    background: var(--painel);
+    margin-bottom: 55px;
+}
+
+.terminal-info div {
+    padding: 20px;
+    border-right: 1px solid var(--borda);
+}
+
+.terminal-info div:last-child {
+    border-right: none;
+}
+
+.terminal-info span {
+    display: block;
+    color: #666;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.terminal-info strong {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.section-title {
+    font-size: 15px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.file-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.file-card {
+    display: block;
+    min-height: 205px;
+    padding: 25px;
+    border: 1px solid var(--borda);
+    background: var(--painel);
+    transition: 0.3s;
+}
+
+.file-card.available:hover {
+    border-color: var(--vermelho);
+    background: #171010;
+    transform: translateY(-4px);
+}
+
+.file-number {
+    color: var(--vermelho-claro);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.file-name {
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.file-card p {
+    color: #888;
+    font-size: 11px;
+    line-height: 1.7;
+    min-height: 40px;
+}
+
+.file-status {
+    display: block;
+    color: #aaa;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 20px;
+}
+
+.available .file-status {
+    color: var(--vermelho-claro);
+}
+
+.locked {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.transmission-box {
+    border-left: 2px solid var(--vermelho);
+    background: var(--painel);
+    padding: 25px;
+    margin-top: 45px;
+}
+
+.transmission-box p:last-child {
+    color: #bbb;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+.back-link {
+    display: inline-block;
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 40px;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: var(--vermelho-claro);
+}
+
+/* =====================================
+   PÁGINA DOS ENIGMAS
+===================================== */
+
+.puzzle-container {
+    width: 86%;
+    max-width: 850px;
+    margin: 65px auto;
+}
+
+.puzzle-heading {
+    margin-bottom: 35px;
+}
+
+.progress-area {
+    margin-bottom: 30px;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 5px;
+    background: #252525;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--vermelho);
+    transition: width 0.4s;
+}
+
+.puzzle-panel {
+    background: var(--painel);
+    border: 1px solid var(--borda);
+    margin-bottom: 25px;
+}
+
+.puzzle-panel-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 22px;
+    border-bottom: 1px solid var(--borda);
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.puzzle-content {
+    padding: 30px 25px;
+}
+
+.transmission-message {
+    padding: 25px;
+    border-left: 2px solid var(--vermelho);
+    background: #0a0a0a;
+    color: #bbb;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.transmission-message p {
+    margin-bottom: 5px;
+}
+
+.instruction {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.cipher-text {
+    background: #080808;
+    border: 1px solid #333;
+    padding: 25px 12px;
+    color: var(--vermelho-claro);
+    font-size: clamp(16px, 3vw, 23px);
+    letter-spacing: 4px;
+    font-weight: bold;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.numeric-code {
+    font-size: clamp(14px, 3vw, 20px);
+    letter-spacing: 2px;
+}
+
+.question-text {
+    color: white;
+    font-size: 14px;
+    margin: 30px 0 15px;
+}
+
+/* =====================================
+   RESPOSTAS E DICAS
+===================================== */
+
+.answer-panel {
+    padding-top: 25px;
+    margin-top: 25px;
+    border-top: 1px solid var(--borda);
+}
+
+.answer-panel label {
+    display: block;
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.answer-panel input {
+    width: 100%;
+    background: #080808;
+    border: 1px solid #383838;
+    outline: none;
+    padding: 15px;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.answer-panel input:focus {
+    border-color: var(--vermelho);
+    box-shadow: 0 0 10px rgba(215, 25, 32, 0.15);
+}
+
+.answer-panel .main-button {
+    width: 100%;
+}
+
+.hint-button {
+    display: block;
+    background: transparent;
+    border: none;
+    color: #888;
+    font-family: inherit;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin: 18px auto 0;
+    transition: 0.3s;
+}
+
+.hint-button:hover {
+    color: var(--vermelho-claro);
+}
+
+.feedback {
+    font-size: 12px;
+    margin: 18px 0 0;
+    text-align: center;
+}
+
+.hint-text {
+    color: #c99b45;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+    margin-top: 12px;
+}
+
+/* =====================================
+   PISTAS DO FORTNITE
+===================================== */
+
+.evidence-clue {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background: #080808;
+    border: 1px solid #292929;
+    padding: 18px;
+    margin-top: 12px;
+}
+
+.evidence-clue span {
+    color: var(--vermelho-claro);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.evidence-clue p {
+    color: #bbb;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* =====================================
+   TELA FINAL
+===================================== */
+
+.success-panel {
+    text-align: center;
+    background: #101010;
+    border: 1px solid var(--vermelho);
+    padding: 45px 25px;
+    margin-top: 25px;
+}
+
+.success-panel h2 {
+    font-size: clamp(20px, 4vw, 30px);
+    letter-spacing: 2px;
+    margin: 20px 0;
+}
+
+.success-panel h3 {
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin: 25px 0;
+}
+
+.success-panel > p:not(.small-label) {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.success-code {
+    display: inline-block;
+    color: var(--vermelho-claro);
+    background: #080808;
+    border: 1px solid #333;
+    padding: 15px;
+    margin: 20px 0;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.final-warning {
+    color: var(--vermelho-claro) !important;
+    margin: 25px 0;
+}
+
+/* =====================================
+   CELULARES E TELAS MENORES
+===================================== */
+
+@media (max-width: 750px) {
+
+    .top-bar {
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+
+    .system-status {
+        font-size: 8px;
+    }
+
+    .terminal-container,
+    .puzzle-container {
+        width: 90%;
+        margin: 45px auto;
+    }
+
+    .file-list {
+        grid-template-columns: 1fr;
+    }
+
+    .terminal-info {
+        grid-template-columns: 1fr;
+    }
+
+    .terminal-info div {
+        border-right: none;
+        border-bottom: 1px solid var(--borda);
+    }
+
+    .terminal-info div:last-child {
+        border-bottom: none;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .puzzle-panel-header {
+        flex-direction: column;
+    }
+
+    .main-title {
+        letter-spacing: 4px;
+    }
+
+    .progress-label {
+        font-size: 9px;
+    }
+}
